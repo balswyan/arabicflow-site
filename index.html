@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ArabicFlow — clean Arabic text out of any PDF</title>
+<meta name="description" content="PDF in, clean logical-order Arabic out. We un-bake the broken, reversed, presentation-form Arabic that legacy PDFs and OCR produce — restoring searchable, machine-readable text. Priced per page." />
+<link rel="canonical" href="https://arabicflow.io/" />
+
+<!-- Open Graph (LinkedIn, Slack, Facebook…) -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ArabicFlow" />
+<meta property="og:url" content="https://arabicflow.io/" />
+<meta property="og:title" content="ArabicFlow — clean Arabic text out of any PDF" />
+<meta property="og:description" content="Legacy PDFs and OCR produce reversed, presentation-form Arabic that breaks search and NLP. ArabicFlow un-bakes it back to clean, logical, machine-readable text. Priced per page." />
+<meta property="og:image" content="https://arabicflow.io/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ArabicFlow — clean Arabic text out of any PDF" />
+<meta name="twitter:description" content="Un-bake reversed, presentation-form Arabic from PDFs and OCR into clean, searchable text. Priced per page." />
+<meta name="twitter:image" content="https://arabicflow.io/og.png" />
+<style>
+  :root{
+    --ink:#171a20; --sub:#5a606c; --bg:#fbfcfe; --card:#fff;
+    --acc:#2563eb; --good:#16823c; --bad:#c33; --line:#e6e9ef;
+  }
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{margin:0;font:16px/1.6 system-ui,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header{background:#11131a;color:#fff;padding:18px 0}
+  header .wrap{display:flex;align-items:center;justify-content:space-between}
+  .logo{font-weight:700;font-size:20px;letter-spacing:.2px}
+  .logo span{color:#7aa7ff}
+  nav a{color:#cfd6e6;text-decoration:none;margin-left:18px;font-size:14px}
+  .hero{padding:64px 0 40px;text-align:center}
+  .hero h1{font-size:42px;line-height:1.15;margin:0 0 14px}
+  .hero p{font-size:20px;color:var(--sub);max-width:680px;margin:0 auto 28px}
+  .cta{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;
+       padding:14px 26px;border-radius:10px;font-size:17px}
+  .cta.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc);margin-left:10px}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:40px 0}
+  .ba .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .ba .tag{font-size:13px;font-weight:600;margin-bottom:10px}
+  .ba .bad{color:var(--bad)} .ba .good{color:var(--good)}
+  .ar{direction:rtl;font-size:26px;font-family:"Noto Naskh Arabic","Amiri",Tahoma,serif;line-height:2}
+  .mono{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--sub);direction:ltr;
+        background:#f3f5f9;border-radius:8px;padding:8px 10px;margin-top:8px;word-break:break-all}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  h2{font-size:28px;margin:0 0 18px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .feat h3{margin:0 0 6px;font-size:17px}
+  .feat p{margin:0;color:var(--sub);font-size:15px}
+  .price{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .tier{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center}
+  .tier.feature{border:2px solid var(--acc)}
+  .tier .amt{font-size:34px;font-weight:700;margin:6px 0}
+  .tier .amt small{font-size:15px;color:var(--sub);font-weight:400}
+  .tier ul{list-style:none;padding:0;margin:14px 0 0;text-align:left;font-size:14px;color:var(--sub)}
+  .tier li{padding:4px 0;border-bottom:1px dashed var(--line)}
+  form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;max-width:560px;margin:0 auto}
+  form label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+  form input,form select,form textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:inherit}
+  form button{margin-top:18px;width:100%;background:var(--acc);color:#fff;border:0;padding:14px;border-radius:10px;
+              font-size:16px;font-weight:600;cursor:pointer}
+  .note{font-size:13px;color:var(--sub);text-align:center;margin-top:12px}
+  footer{padding:36px 0;color:var(--sub);font-size:14px;text-align:center}
+  @media(max-width:720px){.ba,.grid3,.price{grid-template-columns:1fr}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo">Arabic<span>Flow</span></div>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#waitlist">Get early access</a>
+  </nav>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Clean Arabic text out of any PDF.</h1>
+    <p>Legacy PDFs and OCR spit out Arabic that's reversed, disconnected, and full of
+       presentation-form junk — unsearchable and useless to your pipeline. ArabicFlow
+       <strong>un-bakes</strong> it back to clean, logical, machine-readable Arabic.
+       Send a PDF, get text. Priced per page.</p>
+    <a class="cta" href="#waitlist">Request early access</a>
+    <a class="cta ghost" href="#how">See an example</a>
+  </div>
+
+  <div class="ba" id="how">
+    <div class="box">
+      <div class="tag bad">✗ What you get today (raw extract)</div>
+      <div class="ar">ﺔﻠﻴﻤﺟ ﺔﻴﺑﺮﻌﻟﺍ ﺔﻐﻠﻟﺍ</div>
+      <div class="mono">U+FE94 U+FEE0 … reversed, presentation forms — breaks search &amp; NLP</div>
+    </div>
+    <div class="box">
+      <div class="tag good">✓ What ArabicFlow returns</div>
+      <div class="ar">اللغة العربية جميلة</div>
+      <div class="mono">U+0627 U+0644 … logical order, base letters — byte-clean, searchable</div>
+    </div>
+  </div>
+</div>
+
+<section><div class="wrap">
+  <h2>Why this is hard (and why character cleanup isn't enough)</h2>
+  <div class="grid3">
+    <div class="feat"><h3>It's a word-order problem</h3>
+      <p>Unicode normalization (NFKC) and most "Arabic fixers" clean characters but
+         can't restore visual→logical <em>word order</em>. ArabicFlow does.</p></div>
+    <div class="feat"><h3>Round-trip verified</h3>
+      <p>Built on the open-source <code>arabic-rt</code> engine: extraction is byte-clean
+         and reversible, validated against real PDF round-trips.</p></div>
+    <div class="feat"><h3>Pipeline-ready output</h3>
+      <p>Get plain text or JSON per page. Feed it straight into search indexes, RAG,
+         LLM fine-tuning corpora, or TTS — no more garbage tokens.</p></div>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <h2>Simple per-page pricing</h2>
+  <p style="color:var(--sub);margin-top:-8px">Indicative pricing for the pilot. Final tiers
+     set with early customers — that's part of what this page is here to learn.</p>
+  <div class="price">
+    <div class="tier"><div>Pay as you go</div><div class="amt">$0.05<small>/page</small></div>
+      <ul><li>No commitment</li><li>API + dashboard upload</li><li>Plain text or JSON</li><li>Email support</li></ul></div>
+    <div class="tier feature"><div>Starter</div><div class="amt">$39<small>/mo</small></div>
+      <ul><li>1,000 pages included</li><li>then $0.04/page</li><li>Batch upload</li><li>Priority support</li></ul></div>
+    <div class="tier"><div>Volume</div><div class="amt">Custom</div>
+      <ul><li>50k+ pages/mo</li><li>Lowest per-page rate</li><li>On-prem option</li><li>SLA</li></ul></div>
+  </div>
+</div></section>
+
+<section id="waitlist"><div class="wrap">
+  <h2 style="text-align:center">Get early access</h2>
+  <p style="text-align:center;color:var(--sub);margin-top:-8px">
+     Tell us what you're processing. Early pilots get free credits and shape the roadmap.</p>
+  <!-- Submits via fetch (inline success). action+method are a no-JS fallback. -->
+  <form id="waitlist-form" action="https://formspree.io/f/mpqekyzr" method="POST">
+    <input type="hidden" name="_subject" value="ArabicFlow — new early-access request" />
+    <label>Work email</label>
+    <input type="email" name="email" required placeholder="you@company.com" />
+    <label>What are you processing?</label>
+    <select name="use_case" required>
+      <option value="">Choose one…</option>
+      <option>Scanned/legacy PDFs → searchable archive</option>
+      <option>Building an Arabic dataset / LLM corpus</option>
+      <option>Legal / government document processing</option>
+      <option>Publishing / digitization</option>
+      <option>Other</option>
+    </select>
+    <label>Rough volume (pages / month)</label>
+    <input type="text" name="volume" placeholder="e.g. ~5,000" />
+    <label>Anything else? (optional)</label>
+    <textarea name="notes" rows="3" placeholder="The messier the sample, the better."></textarea>
+    <button type="submit">Request access</button>
+    <div class="note">No spam. We'll reach out only about the pilot.</div>
+    <div id="form-msg" class="note" role="status" aria-live="polite"></div>
+  </form>
+</div></section>
+
+<script>
+  (function () {
+    var form = document.getElementById('waitlist-form');
+    var msg  = document.getElementById('form-msg');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true; btn.textContent = 'Sending…';
+      msg.style.color = 'var(--sub)'; msg.textContent = '';
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      }).then(function (r) {
+        if (r.ok) {
+          form.reset();
+          msg.style.color = 'var(--good)';
+          msg.textContent = "Thanks — you're on the list. We'll be in touch about the pilot.";
+          btn.textContent = 'Request sent ✓';
+        } else {
+          return r.json().then(function (d) {
+            throw new Error((d && d.errors && d.errors[0] && d.errors[0].message) || 'submit failed');
+          });
+        }
+      }).catch(function () {
+        msg.style.color = 'var(--bad)';
+        msg.textContent = "Couldn't send — please email us instead, or try again.";
+        btn.disabled = false; btn.textContent = 'Request access';
+      });
+    });
+  })();
+</script>
+
+<footer><div class="wrap">
+  ArabicFlow — powered by the open-source <a href="https://github.com/balswyan/arabic-rt">arabic-rt</a>
+  engine. Built by Bandar AlSwyan.
+</div></footer>
+</body>
+</html>
